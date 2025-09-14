@@ -1,0 +1,38 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KM-Mile Converter</title>
+    <link rel="stylesheet" href="index.css" />
+    <script>
+      function convert(type) {
+        let kmInput = document.getElementById("kmInput").value;
+        let mileInput = document.getElementById("mileInput").value;
+
+        if (type === "km" && kmInput) {
+          let miles = kmInput * 0.621371;
+          document.getElementById("mileInput").value = miles.toFixed(2);
+        } else if (type === "mile" && mileInput) {
+          let km = mileInput / 0.621371;
+          document.getElementById("kmInput").value = km.toFixed(2);
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <h1>KM-Mile Converter</h1>
+    <div>
+      <label for="kmInput">Kilometers:</label>
+      <input type="number" id="kmInput" />
+      <button onclick="convert('km')">Convert to Miles</button>
+    </div>
+
+    <br /><br />
+
+    <div>
+      <label for="mileInput">Miles:</label>
+      <input type="number" id="mileInput" />
+      <button onclick="convert('mile')">Convert to Kilometers</button>
+    </div>
+  </body>
+</html>
